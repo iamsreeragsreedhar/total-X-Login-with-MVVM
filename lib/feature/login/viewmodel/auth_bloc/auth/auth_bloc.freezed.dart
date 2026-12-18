@@ -318,11 +318,12 @@ extension AuthEventPatterns on AuthEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( GoogleSignIn value)?  googleSignIn,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( GoogleSignIn value)?  googleSignIn,TResult Function( AddUserdetails value)?  addUserdetails,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case GoogleSignIn() when googleSignIn != null:
-return googleSignIn(_that);case _:
+return googleSignIn(_that);case AddUserdetails() when addUserdetails != null:
+return addUserdetails(_that);case _:
   return orElse();
 
 }
@@ -340,11 +341,12 @@ return googleSignIn(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( GoogleSignIn value)  googleSignIn,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( GoogleSignIn value)  googleSignIn,required TResult Function( AddUserdetails value)  addUserdetails,}){
 final _that = this;
 switch (_that) {
 case GoogleSignIn():
-return googleSignIn(_that);case _:
+return googleSignIn(_that);case AddUserdetails():
+return addUserdetails(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -361,11 +363,12 @@ return googleSignIn(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( GoogleSignIn value)?  googleSignIn,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( GoogleSignIn value)?  googleSignIn,TResult? Function( AddUserdetails value)?  addUserdetails,}){
 final _that = this;
 switch (_that) {
 case GoogleSignIn() when googleSignIn != null:
-return googleSignIn(_that);case _:
+return googleSignIn(_that);case AddUserdetails() when addUserdetails != null:
+return addUserdetails(_that);case _:
   return null;
 
 }
@@ -382,10 +385,11 @@ return googleSignIn(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  googleSignIn,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  googleSignIn,TResult Function( String name,  String phoneNumber,  File? profileImage)?  addUserdetails,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case GoogleSignIn() when googleSignIn != null:
-return googleSignIn();case _:
+return googleSignIn();case AddUserdetails() when addUserdetails != null:
+return addUserdetails(_that.name,_that.phoneNumber,_that.profileImage);case _:
   return orElse();
 
 }
@@ -403,10 +407,11 @@ return googleSignIn();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  googleSignIn,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  googleSignIn,required TResult Function( String name,  String phoneNumber,  File? profileImage)  addUserdetails,}) {final _that = this;
 switch (_that) {
 case GoogleSignIn():
-return googleSignIn();case _:
+return googleSignIn();case AddUserdetails():
+return addUserdetails(_that.name,_that.phoneNumber,_that.profileImage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -423,10 +428,11 @@ return googleSignIn();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  googleSignIn,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  googleSignIn,TResult? Function( String name,  String phoneNumber,  File? profileImage)?  addUserdetails,}) {final _that = this;
 switch (_that) {
 case GoogleSignIn() when googleSignIn != null:
-return googleSignIn();case _:
+return googleSignIn();case AddUserdetails() when addUserdetails != null:
+return addUserdetails(_that.name,_that.phoneNumber,_that.profileImage);case _:
   return null;
 
 }
@@ -465,5 +471,75 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class AddUserdetails implements AuthEvent {
+  const AddUserdetails(this.name, this.phoneNumber, this.profileImage);
+  
+
+ final  String name;
+ final  String phoneNumber;
+ final  File? profileImage;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AddUserdetailsCopyWith<AddUserdetails> get copyWith => _$AddUserdetailsCopyWithImpl<AddUserdetails>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddUserdetails&&(identical(other.name, name) || other.name == name)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.profileImage, profileImage) || other.profileImage == profileImage));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,name,phoneNumber,profileImage);
+
+@override
+String toString() {
+  return 'AuthEvent.addUserdetails(name: $name, phoneNumber: $phoneNumber, profileImage: $profileImage)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AddUserdetailsCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory $AddUserdetailsCopyWith(AddUserdetails value, $Res Function(AddUserdetails) _then) = _$AddUserdetailsCopyWithImpl;
+@useResult
+$Res call({
+ String name, String phoneNumber, File? profileImage
+});
+
+
+
+
+}
+/// @nodoc
+class _$AddUserdetailsCopyWithImpl<$Res>
+    implements $AddUserdetailsCopyWith<$Res> {
+  _$AddUserdetailsCopyWithImpl(this._self, this._then);
+
+  final AddUserdetails _self;
+  final $Res Function(AddUserdetails) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? name = null,Object? phoneNumber = null,Object? profileImage = freezed,}) {
+  return _then(AddUserdetails(
+null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
+as String,freezed == profileImage ? _self.profileImage : profileImage // ignore: cast_nullable_to_non_nullable
+as File?,
+  ));
+}
+
+
+}
 
 // dart format on

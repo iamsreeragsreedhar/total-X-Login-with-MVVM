@@ -49,7 +49,7 @@ class _ProfileImagePickerState extends State<ProfileImagePicker> {
               ),
             ),
 
-            // Camera icon
+            
             Positioned(
               bottom: 10,
               left: 0,

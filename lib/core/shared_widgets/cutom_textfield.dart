@@ -6,6 +6,7 @@ class CustomTextField extends StatelessWidget {
   final String hint;
   final IconData? prefixIcon;
   final TextInputType keyboardType;
+  final double radius;
 
   const CustomTextField({
     super.key,
@@ -13,6 +14,7 @@ class CustomTextField extends StatelessWidget {
     required this.hint,
     this.prefixIcon,
     this.keyboardType = TextInputType.text,
+    this.radius = 12.0,
   });
 
   @override
