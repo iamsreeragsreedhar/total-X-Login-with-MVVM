@@ -10,7 +10,7 @@ class AppRoutes {
 }
 
 final routes = GoRouter(
-  initialLocation: AppRoutes.adduser,
+  initialLocation: AppRoutes.home,
   routes: [
     GoRoute(path: AppRoutes.login, builder: (context, state) => const Login()),
     GoRoute(path: AppRoutes.home, builder: (context, state) => const HomePage()),

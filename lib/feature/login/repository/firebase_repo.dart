@@ -33,26 +33,12 @@ class FirebaseRepo {
     }
   }
 
-  //   Future<String> saveUserDetails(String name, String phoneNumber, File? profileImage) async {
-  //     final userRef = firestore.collection('users').doc();
-  //     String? imageUrl;
-  //     if (profileImage != null) {
-  //       final imageRef = _storage.ref().child('profile_images/${userRef.id}.jpg');
-  //       final uploadTask = await imageRef.putFile(profileImage);
-  //       imageUrl = await uploadTask.ref.getDownloadURL();
-  //       await userRef.set({
-  //         'id': userRef.id,
-  //         'name': name,
-  //         'phoneNumber': phoneNumber,
-  //         'profileImage': imageUrl,
-  //         'createdAt': FieldValue.serverTimestamp(),
-  //       });
-  //     }
-  //     return userRef.id;
-  //   }
-  // }
-
-  Future<String> saveUserDetails(String name, String phoneNumber, File? profileImage) async {
+  Future<String> saveUserDetails(
+    String name,
+    String phoneNumber,
+    String age,
+    File? profileImage,
+  ) async {
     try {
       final userRef = firestore.collection('users').doc();
       String? imageUrl;
@@ -66,6 +52,7 @@ class FirebaseRepo {
         'name': name,
         'phoneNumber': phoneNumber,
         'profileImage': imageUrl,
+        'Age': age,
         'createdAt': FieldValue.serverTimestamp(),
       });
 
@@ -80,17 +67,16 @@ class FirebaseRepo {
     }
   }
 
-  // Future<List<UserModel>> GetUserDetails() async {
-  //   try {
-  //     final product = await firestore.collection("users").get();
-  //     log("total docs: ${product.docs.length}");
-  //     for (var doc in product.docs) {
-  //       log("doc data: ${doc.data()}");
-  //     }
-  //     return product.docs
-  //         .map((doc) => UserModel.fromMap(doc.data()))
-  //         .toList();
-  //   } catch (e) {
-  //     throw Exception("Failed to load products from firebase");
-  //   }
+  Future<List<UserModel>> GetUserDetails() async {
+    try {
+      final product = await firestore.collection("users").get();
+      log("total docs: ${product.docs.length}");
+      for (var doc in product.docs) {
+        log("doc data: ${doc.data()}");
+      }
+      return product.docs.map((doc) => UserModel.fromMap(doc.data())).toList();
+    } catch (e) {
+      throw Exception("Failed to load products from firebase");
+    }
+  }
 }

@@ -6,6 +6,7 @@ class UserModel {
   final String phoneNumber;
   final String? profileImage;
   final DateTime createdAt;
+  final int? age;
 
   UserModel({
     required this.id,
@@ -13,6 +14,7 @@ class UserModel {
     required this.phoneNumber,
     this.profileImage,
     required this.createdAt,
+    this.age,
   });
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
@@ -21,6 +23,7 @@ class UserModel {
       phoneNumber: map['phoneNumber'] ?? '',
       profileImage: map['profileImage'],
       createdAt: (map['createdAt'] as Timestamp).toDate(),
+      age: map['Age'] != null ? int.tryParse(map['Age'].toString()) : null,
     );
   }
 
@@ -31,6 +34,7 @@ class UserModel {
       'phoneNumber': phoneNumber,
       'profileImage': profileImage,
       'createdAt': createdAt,
+      'Age': age?.toString(),
     };
   }
 }

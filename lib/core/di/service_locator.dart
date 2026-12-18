@@ -6,4 +6,5 @@ Future<void> init() async {
   // Repository
   sl.registerLazySingleton<FirebaseRepo>(() => FirebaseRepo());
   
+  
 }

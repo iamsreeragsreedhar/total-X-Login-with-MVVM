@@ -7,6 +7,7 @@ class CustomTextField extends StatelessWidget {
   final IconData? prefixIcon;
   final TextInputType keyboardType;
   final double radius;
+  final Function(String)? onchanged;
 
   const CustomTextField({
     super.key,
@@ -15,11 +16,13 @@ class CustomTextField extends StatelessWidget {
     this.prefixIcon,
     this.keyboardType = TextInputType.text,
     this.radius = 12.0,
+    this.onchanged,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      onChanged: onchanged,
       controller: controller,
       keyboardType: keyboardType,
       style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),

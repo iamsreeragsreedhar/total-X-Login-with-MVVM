@@ -21,6 +21,7 @@ class AddUser extends StatefulWidget {
 class _AddUserState extends State<AddUser> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController ageController = TextEditingController();
+  final TextEditingController phoneNumberController = TextEditingController();
   File? selectedImage;
   final ImagePicker picker = ImagePicker();
 
@@ -28,6 +29,7 @@ class _AddUserState extends State<AddUser> {
   void dispose() {
     nameController.dispose();
     ageController.dispose();
+    phoneNumberController.dispose();
     super.dispose();
   }
 
@@ -104,8 +106,21 @@ class _AddUserState extends State<AddUser> {
                     ),
                     const SizedBox(height: 10),
                     CustomTextField(
-                      controller: ageController,
+                      controller: phoneNumberController,
                       hint: 'Enter Phone Number',
+                      keyboardType: TextInputType.number,
+                    ),
+                    const SizedBox(height: 10),
+                    CommonText(
+                      text: "Age",
+                      tStyle: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        color: const Color.fromARGB(255, 217, 209, 209),
+                      ),
+                    ),
+                    CustomTextField(
+                      controller: ageController,
+                      hint: 'Enter Age',
                       keyboardType: TextInputType.number,
                     ),
                     const SizedBox(height: 32),
@@ -123,7 +138,10 @@ class _AddUserState extends State<AddUser> {
                                   context.read<AuthBloc>().add(
                                     AuthEvent.addUserdetails(
                                       nameController.text,
-                                      ageController.text,
+                                      phoneNumberController.text,
+                                      ageController.text.isNotEmpty
+                                          ? int.parse(ageController.text)
+                                          : 0,
                                       selectedImage,
                                     ),
                                   );
@@ -142,8 +160,8 @@ class _AddUserState extends State<AddUser> {
                   color: Colors.black.withValues(alpha: 0.45),
                   child: Center(
                     child: LoadingAnimationWidget.twistingDots(
-                      leftDotColor: const Color(0xFF1A1A3F),
-                      rightDotColor: const Color(0xFFEA3799),
+                      leftDotColor: const Color.fromARGB(255, 12, 12, 12),
+                      rightDotColor: const Color.fromARGB(255, 88, 79, 190),
                       size: 50,
                     ),
                   ),
