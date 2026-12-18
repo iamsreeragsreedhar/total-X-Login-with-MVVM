@@ -42,6 +42,10 @@ dependencies:
   freezed_annotation: ^3.1.0
   bloc: ^9.2.2
   build_runner: ^2.15.1
+  google_fonts: ^8.2.1
+  image_picker: ^1.2.3
+  firebase_storage: ^14.0.1
+
 
 dev_dependencies:
   flutter_test:
